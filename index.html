@@ -29,9 +29,14 @@
       <a href="#top" class="wordmark" aria-label="KOVA Home">KOVA</a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#features">Features</a>
+        <a href="#instruments">Try Live</a>
         <a href="#watch">Watch</a>
         <a href="privacy.html">Privacy</a>
         <a href="support.html">Support</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-label">Light</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -401,6 +406,92 @@
       </div>
     </section>
 
+    <!-- Interactive Tactile Micro-Widgets (Touch the Instruments) -->
+    <section class="instruments-section" id="instruments">
+      <div class="container reveal">
+        <div class="instruments-head">
+          <div class="watch-band-eyebrow">Interactive Preview</div>
+          <h2 class="watch-band-title">Touch the instruments.</h2>
+          <p class="instruments-sub">Tap a point, dial the cabin heat, or scrub the contrast rail — built to feel like real hardware under sweaty hands.</p>
+        </div>
+
+        <div class="instruments-grid">
+          <!-- Widget 1: Tactile Recessed Sauna Dial -->
+          <article class="inst-card" aria-label="Interactive Sauna Dial">
+            <div class="inst-top">
+              <span class="inst-title">Finnish Cabin</span>
+              <button type="button" class="inst-pill" id="dialOvertimeBtn" aria-pressed="false">Overtime</button>
+            </div>
+            <div class="dial-wrap" id="saunaDial" data-overtime="false">
+              <svg class="dial-svg" viewBox="0 0 220 220" aria-hidden="true">
+                <g id="dialTicks"></g>
+              </svg>
+              <div class="dial-core">
+                <span class="dial-temp tabular" id="dialTemp">90°</span>
+                <span class="dial-meta tabular" id="dialMeta">15 min · Heat</span>
+              </div>
+            </div>
+            <div class="dial-controls">
+              <button type="button" class="dial-step" id="dialMinus" aria-label="Decrease temperature">−</button>
+              <span class="dial-hint tabular" id="dialRange">75° – 105°C</span>
+              <button type="button" class="dial-step" id="dialPlus" aria-label="Increase temperature">+</button>
+            </div>
+          </article>
+
+          <!-- Widget 2: Contrast Timeline Rail -->
+          <article class="inst-card" aria-label="Interactive Contrast Timeline">
+            <div class="inst-top">
+              <span class="inst-title">Contrast Session</span>
+              <span class="inst-badge tabular" id="railClock">14:20</span>
+            </div>
+            <div class="rail-stage" id="railStage">
+              <div class="rail-playhead" id="railPlayhead" style="left: 56%"></div>
+              <div class="rail-row">
+                <div class="rail-bar rail-bar--heat" style="width: 60%"><span>Finnish</span><span class="tabular">15m</span></div>
+                <div class="rail-bar rail-bar--cold rail-hatched" style="width: 22%"><span>Plunge</span></div>
+                <div class="rail-bar rail-bar--rewarm" style="width: 18%"><span>Rest</span></div>
+              </div>
+              <div class="rail-row rail-row--sub">
+                <span class="rail-phase-label" id="railPhase">Round 1 · Finnish Dry (90°C)</span>
+                <span class="rail-phase-meta tabular" id="railRemain">0:40 to plunge</span>
+              </div>
+            </div>
+            <div class="rail-presets" role="group" aria-label="Jump contrast phase">
+              <button type="button" class="inst-chip is-active" data-rail="0.35">Heat</button>
+              <button type="button" class="inst-chip" data-rail="0.69">Cold Plunge</button>
+              <button type="button" class="inst-chip" data-rail="0.90">Rewarm</button>
+            </div>
+          </article>
+
+          <!-- Widget 3: Tap-to-Score Padel Micro-Widget -->
+          <article class="inst-card" aria-label="Interactive Padel Scoreboard">
+            <div class="inst-top">
+              <span class="inst-title">Padel · Golden Pt</span>
+              <button type="button" class="inst-pill" id="padelUndoBtn">Undo</button>
+            </div>
+            <div class="padel-widget">
+              <div class="padel-score-row">
+                <button type="button" class="padel-side padel-side--us" id="padelUsBtn">
+                  <span class="padel-side-label">US <span class="serve-dot" id="serveDotUs"></span></span>
+                  <span class="padel-score-num tabular" id="padelUsScore">30</span>
+                  <span class="padel-tap-hint">Tap +1</span>
+                </button>
+                <button type="button" class="padel-side padel-side--them" id="padelThemBtn">
+                  <span class="padel-side-label">THEM</span>
+                  <span class="padel-score-num tabular" id="padelThemScore">30</span>
+                  <span class="padel-tap-hint">Tap +1</span>
+                </button>
+              </div>
+              <div class="padel-status-bar">
+                <span class="padel-status-text tabular" id="padelStatus">Set 1 · 4–3 · Serve R</span>
+                <span class="padel-clutch" id="padelClutch" hidden>GOLDEN POINT</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Quiet Apple Watch Companion Note -->
     <section class="watch-band" id="watch">
       <div class="container watch-band-inner reveal">
@@ -515,6 +606,133 @@
       } else {
         reveals.forEach((el) => el.classList.add('is-visible'));
       }
+
+      // Theme toggle (OLED Dark / Ceramic Light)
+      const themeBtn = document.getElementById('themeToggle');
+      const themeLabel = themeBtn ? themeBtn.querySelector('.theme-label') : null;
+      const applyTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        if (themeLabel) themeLabel.textContent = theme === 'light' ? 'OLED' : 'Light';
+        try { localStorage.setItem('kova-theme', theme); } catch (_) {}
+      };
+      try {
+        const saved = localStorage.getItem('kova-theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+      } catch (_) {}
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const cur = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+          applyTheme(cur);
+        });
+      }
+
+      // Widget 1: Tactile Sauna Dial
+      const ticksG = document.getElementById('dialTicks');
+      const dialEl = document.getElementById('saunaDial');
+      const dialTempEl = document.getElementById('dialTemp');
+      const dialMetaEl = document.getElementById('dialMeta');
+      const dialOvertimeBtn = document.getElementById('dialOvertimeBtn');
+      let saunaTemp = 90;
+      let saunaOvertime = false;
+      const TOTAL_TICKS = 48;
+      if (ticksG) {
+        for (let i = 0; i < TOTAL_TICKS; i++) {
+          const deg = -135 + (i / (TOTAL_TICKS - 1)) * 270;
+          const rad = (deg - 90) * (Math.PI / 180);
+          const isMajor = i % 6 === 0;
+          const r1 = isMajor ? 82 : 87;
+          const r2 = 98;
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', (110 + Math.cos(rad) * r1).toFixed(1));
+          line.setAttribute('y1', (110 + Math.sin(rad) * r1).toFixed(1));
+          line.setAttribute('x2', (110 + Math.cos(rad) * r2).toFixed(1));
+          line.setAttribute('y2', (110 + Math.sin(rad) * r2).toFixed(1));
+          line.setAttribute('stroke-width', isMajor ? '2.4' : '1.5');
+          line.setAttribute('stroke-linecap', 'round');
+          line.classList.add('dial-tick');
+          ticksG.appendChild(line);
+        }
+      }
+      const renderDial = () => {
+        if (!ticksG || !dialEl) return;
+        const frac = (saunaTemp - 75) / 30;
+        const activeCount = Math.round(frac * TOTAL_TICKS);
+        dialEl.dataset.overtime = String(saunaOvertime);
+        if (dialTempEl) dialTempEl.textContent = `${saunaTemp}°`;
+        if (dialMetaEl) dialMetaEl.textContent = saunaOvertime ? '+02:14 · Overtime' : '15 min · Heat';
+        if (dialOvertimeBtn) dialOvertimeBtn.setAttribute('aria-pressed', String(saunaOvertime));
+        Array.from(ticksG.children).forEach((el, idx) => {
+          el.classList.toggle('is-lit', idx <= activeCount);
+        });
+      };
+      renderDial();
+      document.getElementById('dialMinus')?.addEventListener('click', () => { saunaTemp = Math.max(75, saunaTemp - 5); renderDial(); });
+      document.getElementById('dialPlus')?.addEventListener('click', () => { saunaTemp = Math.min(105, saunaTemp + 5); renderDial(); });
+      dialOvertimeBtn?.addEventListener('click', () => { saunaOvertime = !saunaOvertime; renderDial(); });
+
+      // Widget 2: Contrast Timeline Rail
+      const railPlayhead = document.getElementById('railPlayhead');
+      const railClock = document.getElementById('railClock');
+      const railPhase = document.getElementById('railPhase');
+      const railRemain = document.getElementById('railRemain');
+      const railChips = Array.from(document.querySelectorAll('[data-rail]'));
+      const setRail = (pct) => {
+        if (railPlayhead) railPlayhead.style.left = `${Math.round(pct * 100)}%`;
+        const totalSec = Math.round(pct * 23 * 60);
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        if (railClock) railClock.textContent = `${m}:${String(s).padStart(2, '0')}`;
+        if (pct < 0.60) {
+          if (railPhase) railPhase.textContent = `Round 1 · Finnish Dry (${saunaTemp}°C)`;
+          if (railRemain) railRemain.textContent = `${Math.max(0, 15 - m)}m to plunge`;
+        } else if (pct < 0.82) {
+          if (railPhase) railPhase.textContent = 'Round 1 · Cold Plunge (8°C)';
+          if (railRemain) railRemain.textContent = `${Math.max(0, 18 - m)}m to rewarm`;
+        } else {
+          if (railPhase) railPhase.textContent = 'Round 1 · Natural Rewarm';
+          if (railRemain) railRemain.textContent = `${Math.max(0, 23 - m)}m left`;
+        }
+        railChips.forEach((c) => c.classList.toggle('is-active', Math.abs(parseFloat(c.dataset.rail) - pct) < 0.05));
+      };
+      railChips.forEach((chip) => chip.addEventListener('click', () => setRail(parseFloat(chip.dataset.rail))));
+      document.getElementById('railStage')?.addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const pct = Math.min(0.96, Math.max(0.06, (e.clientX - rect.left) / rect.width));
+        setRail(pct);
+      });
+
+      // Widget 3: Tap-to-Score Padel Micro-Widget
+      const PTS = ['0', '15', '30', '40'];
+      let pHist = [];
+      let pState = { us: 2, them: 2, gUs: 4, gThem: 3 };
+      const renderPadel = () => {
+        const usEl = document.getElementById('padelUsScore');
+        const themEl = document.getElementById('padelThemScore');
+        const statusEl = document.getElementById('padelStatus');
+        const clutchEl = document.getElementById('padelClutch');
+        if (usEl) usEl.textContent = PTS[pState.us];
+        if (themEl) themEl.textContent = PTS[pState.them];
+        const serveSide = (pState.us + pState.them) % 2 === 0 ? 'R' : 'L';
+        if (statusEl) statusEl.textContent = `Set 1 · ${pState.gUs}–${pState.gThem} · Serve ${serveSide}`;
+        if (clutchEl) clutchEl.hidden = !(pState.us === 3 && pState.them === 3);
+      };
+      const scorePadel = (side) => {
+        pHist.push({ ...pState });
+        if (side === 'us') {
+          if (pState.us === 3) { pState.gUs += 1; pState.us = 0; pState.them = 0; }
+          else pState.us += 1;
+        } else {
+          if (pState.them === 3) { pState.gThem += 1; pState.us = 0; pState.them = 0; }
+          else pState.them += 1;
+        }
+        renderPadel();
+      };
+      renderPadel();
+      document.getElementById('padelUsBtn')?.addEventListener('click', () => scorePadel('us'));
+      document.getElementById('padelThemBtn')?.addEventListener('click', () => scorePadel('them'));
+      document.getElementById('padelUndoBtn')?.addEventListener('click', () => {
+        if (pHist.length) { pState = pHist.pop(); renderPadel(); }
+      });
     })();
   </script>
 </body>
