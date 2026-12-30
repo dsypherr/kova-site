@@ -1548,3 +1548,193 @@ html[data-theme="light"] .padel-side--us {
   font-weight: 700;
   letter-spacing: 0.06em;
 }
+
+/* --- Watch Ultra Court Padel + 3D Form Explorer + 1RM Calculator --- */
+.instruments-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 820px) {
+  .instruments-grid--two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.watch-padel-bezel {
+  position: relative;
+  margin: 4px auto 0;
+  width: 214px;
+  padding: 10px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #5c606b, #23262e);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 0 0 2px #14161c;
+}
+.watch-padel-action {
+  position: absolute;
+  left: -4px;
+  top: 64px;
+  width: 4px;
+  height: 30px;
+  border-radius: 3px 0 0 3px;
+  background: #f28c38;
+}
+.watch-padel-crown {
+  position: absolute;
+  right: -5px;
+  top: 48px;
+  width: 5px;
+  height: 34px;
+  border-radius: 0 3px 3px 0;
+  background: #8a8f9c;
+}
+.watch-padel-screen {
+  background: #000000;
+  border-radius: 26px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #f4f5f7;
+}
+.watch-padel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #9ba3b4;
+}
+.watch-padel-clutch {
+  color: #e8364a;
+  font-weight: 800;
+}
+.padel-court-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.watch-padel-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.watch-score-btn {
+  border: 1px solid #232833;
+  background: #10131a;
+  color: #f4f5f7;
+  border-radius: 14px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.watch-score-btn--us {
+  border-color: rgba(200, 245, 66, 0.45);
+}
+.watch-score-btn:active {
+  transform: scale(0.96);
+}
+.watch-score-tag {
+  font-size: 10px;
+  color: #8f96a6;
+  font-weight: 700;
+}
+.watch-score-val {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.web3d-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #050609;
+}
+.web3d-stage canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.web3d-angles {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 4px;
+}
+.web3d-phase {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e8364a;
+  background: rgba(0, 0, 0, 0.72);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.web3d-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.web3d-range {
+  flex: 1;
+  accent-color: #e8364a;
+  cursor: pointer;
+}
+.web3d-muscles {
+  font-size: 12px;
+  color: var(--muted, #8e95a5);
+  white-space: nowrap;
+}
+
+.orm-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+.orm-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.orm-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.orm-zones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+.orm-zone {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+.orm-zone span {
+  color: var(--muted, #8e95a5);
+}
+.orm-zone strong {
+  font-size: 16px;
+}
+.orm-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted, #8e95a5);
+}
