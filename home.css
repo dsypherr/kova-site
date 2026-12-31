@@ -1549,7 +1549,7 @@ html[data-theme="light"] .padel-side--us {
   letter-spacing: 0.06em;
 }
 
-/* --- Watch Ultra Court Padel + 3D Form Explorer + 1RM Calculator --- */
+/* --- Watch Ultra Court Padel + 3D Form Explorer --- */
 .instruments-grid--two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -1695,24 +1695,29 @@ html[data-theme="light"] .padel-side--us {
   white-space: nowrap;
 }
 
-.orm-inputs {
+html[data-theme="light"] .padel-clutch { color: #7a5200; }
+html[data-theme="light"] .serve-dot { background: #4d7c0f; }
+
+/* More app screens */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 20px;
+}
+.shot {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 10px;
+  align-items: center;
+  gap: 20px;
 }
-.orm-control {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.shot figcaption {
+  max-width: 26ch;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-secondary);
 }
-.orm-label-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-}
-.orm-note {
-  margin-top: 12px;
-  font-size: 12px;
-  color: var(--muted, #8e95a5);
+@media (max-width: 960px) {
+  .shots { grid-template-columns: 1fr; }
 }

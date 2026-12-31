@@ -335,13 +335,73 @@
       </div>
     </section>
 
+    <!-- More app screens -->
+    <section class="instruments-section" id="screens">
+      <div class="container">
+        <div class="instruments-head">
+          <div class="watch-band-eyebrow">Inside the app</div>
+          <h2 class="watch-band-title">Your week, your lifts, your form.</h2>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="iphone iphone--chapter">
+              <div class="iphone-screen">
+                <div class="iphone-status" aria-hidden="true">
+                  <span class="ios-time tabular">9:41</span>
+                  <span class="dynamic-island"></span>
+                  <span class="ios-indicators"><span class="ios-signal"></span><span class="ios-battery"></span></span>
+                </div>
+                <div class="screen-single">
+                  <img class="screen-img" src="assets/app-today.png" width="786" height="1704" alt="JîAN Today screen showing the week, a padel match in progress, and Upper A and Sauna ready to start" decoding="async" />
+                </div>
+                <div class="iphone-home-bar-wrap" aria-hidden="true"><span class="iphone-home-bar"></span></div>
+              </div>
+            </div>
+            <figcaption>Today: what is planned and what is left this week.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="iphone iphone--chapter">
+              <div class="iphone-screen">
+                <div class="iphone-status" aria-hidden="true">
+                  <span class="ios-time tabular">9:41</span>
+                  <span class="dynamic-island"></span>
+                  <span class="ios-indicators"><span class="ios-signal"></span><span class="ios-battery"></span></span>
+                </div>
+                <div class="screen-single">
+                  <img class="screen-img" src="assets/app-muscles.png" width="786" height="1704" alt="JîAN exercise page for the barbell bench press with chest, shoulders and triceps marked on front and back body maps" decoding="async" />
+                </div>
+                <div class="iphone-home-bar-wrap" aria-hidden="true"><span class="iphone-home-bar"></span></div>
+              </div>
+            </div>
+            <figcaption>Every exercise shows the muscles it works.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="iphone iphone--chapter">
+              <div class="iphone-screen">
+                <div class="iphone-status" aria-hidden="true">
+                  <span class="ios-time tabular">9:41</span>
+                  <span class="dynamic-island"></span>
+                  <span class="ios-indicators"><span class="ios-signal"></span><span class="ios-battery"></span></span>
+                </div>
+                <div class="screen-single">
+                  <img class="screen-img" src="assets/app-form.png" width="786" height="1704" alt="JîAN form check for the barbell bench press with five steps to tick off before the set" decoding="async" />
+                </div>
+                <div class="iphone-home-bar-wrap" aria-hidden="true"><span class="iphone-home-bar"></span></div>
+              </div>
+            </div>
+            <figcaption>A form check to tick through before you lift.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Tactile Micro-Widgets (Touch the Instruments) -->
     <section class="instruments-section" id="instruments">
       <div class="container reveal">
         <div class="instruments-head">
           <div class="watch-band-eyebrow">Interactive Preview</div>
           <h2 class="watch-band-title">Touch the instruments.</h2>
-          <p class="instruments-sub">Dial the cabin heat, scrub the contrast rail, or try your 1RM: built to feel like real hardware under sweaty hands.</p>
+          <p class="instruments-sub">Tap a point, dial the cabin heat, or scrub the contrast rail: built to feel like real hardware under sweaty hands.</p>
         </div>
 
         <div class="instruments-grid instruments-grid--two">
@@ -394,31 +454,31 @@
 
         </div>
 
-        <!-- Second Row: Interactive 1RM Calculator -->
+        <!-- Second Row: Tap-to-Score Padel Counter -->
         <div class="instruments-grid" style="margin-top: 20px; grid-template-columns: minmax(0, 1fr);">
-          <!-- Widget 4: Interactive 1RM Calculator -->
-          <article class="inst-card" aria-label="Interactive 1RM Calculator">
+          <article class="inst-card" aria-label="Interactive Padel Scoreboard">
             <div class="inst-top">
-              <span class="inst-title">1RM Calculator</span>
-              <span class="inst-badge tabular" id="ormReadout">Est. 1RM · 101.3 kg</span>
+              <span class="inst-title">Padel · Golden Point</span>
+              <button type="button" class="inst-pill" id="padelUndoBtn">Undo</button>
             </div>
-            <div class="orm-inputs">
-              <div class="orm-control">
-                <div class="orm-label-row">
-                  <span>Weight</span>
-                  <strong class="tabular" id="ormWeightVal">80 kg</strong>
-                </div>
-                <input type="range" id="ormWeight" min="20" max="220" step="2.5" value="80" class="web3d-range" aria-label="Weight in kilograms" />
+            <div class="padel-widget">
+              <div class="padel-score-row">
+                <button type="button" class="padel-side padel-side--us" id="padelUsBtn">
+                  <span class="padel-side-label">US <span class="serve-dot" id="serveDotUs"></span></span>
+                  <span class="padel-score-num tabular" id="padelUsScore">30</span>
+                  <span class="padel-tap-hint">Tap +1</span>
+                </button>
+                <button type="button" class="padel-side padel-side--them" id="padelThemBtn">
+                  <span class="padel-side-label">THEM <span class="serve-dot" id="serveDotThem" hidden></span></span>
+                  <span class="padel-score-num tabular" id="padelThemScore">30</span>
+                  <span class="padel-tap-hint">Tap +1</span>
+                </button>
               </div>
-              <div class="orm-control">
-                <div class="orm-label-row">
-                  <span>Reps</span>
-                  <strong class="tabular" id="ormRepsVal">8 reps</strong>
-                </div>
-                <input type="range" id="ormReps" min="1" max="15" step="1" value="8" class="web3d-range" aria-label="Repetitions" />
+              <div class="padel-status-bar">
+                <span class="padel-status-text tabular" id="padelStatus" aria-live="polite">Games 4–3 · Serve: us, right</span>
+                <span class="padel-clutch" id="padelClutch" hidden>GOLDEN POINT</span>
               </div>
             </div>
-            <div class="orm-note">Epley formula</div>
           </article>
         </div>
       </div>
@@ -749,25 +809,41 @@
         });
       }
 
-      // Widget 5: Interactive 1RM Calculator (Epley)
-      const ormWeight = document.getElementById('ormWeight');
-      const ormReps = document.getElementById('ormReps');
-      const renderOrm = () => {
-        if (!ormWeight || !ormReps) return;
-        const w = parseFloat(ormWeight.value);
-        const r = parseInt(ormReps.value, 10);
-        const est = r === 1 ? w : w * (1 + r / 30);
-        const estRounded = Math.round(est * 10) / 10;
-        const wVal = document.getElementById('ormWeightVal');
-        const rVal = document.getElementById('ormRepsVal');
-        const readout = document.getElementById('ormReadout');
-        if (wVal) wVal.textContent = `${w} kg`;
-        if (rVal) rVal.textContent = `${r} ${r === 1 ? 'rep' : 'reps'}`;
-        if (readout) readout.textContent = `Est. 1RM · ${estRounded} kg`;
+      // Widget 3: Tap-to-Score Padel Counter (golden point at 40-40)
+      const PTS = ['0', '15', '30', '40'];
+      const pHist = [];
+      let pState = { us: 2, them: 2, gUs: 4, gThem: 3, usServe: true };
+      const setOver = (p) => Math.max(p.gUs, p.gThem) === 7 || (Math.max(p.gUs, p.gThem) === 6 && Math.abs(p.gUs - p.gThem) >= 2);
+      const renderPadel = () => {
+        const $ = (id) => document.getElementById(id);
+        const side = (pState.us + pState.them) % 2 === 0 ? 'right' : 'left';
+        $('padelUsScore').textContent = PTS[pState.us];
+        $('padelThemScore').textContent = PTS[pState.them];
+        $('serveDotUs').hidden = !pState.usServe;
+        $('serveDotThem').hidden = pState.usServe;
+        $('padelStatus').textContent = setOver(pState)
+          ? `Set to ${pState.gUs > pState.gThem ? 'us' : 'them'}, ${pState.gUs}–${pState.gThem} · Tap for a new set`
+          : `Games ${pState.gUs}–${pState.gThem} · Serve: ${pState.usServe ? 'us' : 'them'}${pState.us === 3 && pState.them === 3 ? '' : `, ${side}`}`;
+        $('padelClutch').hidden = !(pState.us === 3 && pState.them === 3);
       };
-      renderOrm();
-      ormWeight?.addEventListener('input', renderOrm);
-      ormReps?.addEventListener('input', renderOrm);
+      const scorePadel = (side) => {
+        pHist.push({ ...pState });
+        if (setOver(pState)) {
+          pState = { ...pState, us: 0, them: 0, gUs: 0, gThem: 0 };
+        } else if (pState[side] === 3) {
+          const games = side === 'us' ? 'gUs' : 'gThem';
+          pState = { ...pState, us: 0, them: 0, [games]: pState[games] + 1, usServe: !pState.usServe };
+        } else {
+          pState = { ...pState, [side]: pState[side] + 1 };
+        }
+        renderPadel();
+      };
+      renderPadel();
+      document.getElementById('padelUsBtn').addEventListener('click', () => scorePadel('us'));
+      document.getElementById('padelThemBtn').addEventListener('click', () => scorePadel('them'));
+      document.getElementById('padelUndoBtn').addEventListener('click', () => {
+        if (pHist.length) { pState = pHist.pop(); renderPadel(); }
+      });
     })();
   </script>
 </body>
