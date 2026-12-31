@@ -1,4 +1,4 @@
-/* KOVA — Minimal OLED Editorial Stylesheet (Real Product Imagery)
+/* JîAN — Minimal OLED Editorial Stylesheet (Real Product Imagery)
  * Pure #000000 canvas, zero external requests, zero cookies.
  * Canonical semantic accents: Gym #E8364A, Racquets #C8F542,
  * Sauna #F28C38, Cold Plunge #5AB2FF, Success #30D158, Overtime #FFD60A.
@@ -1710,28 +1710,6 @@ html[data-theme="light"] .padel-side--us {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
-}
-.orm-zones {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 8px;
-  margin-top: 16px;
-}
-.orm-zone {
-  padding: 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
-}
-.orm-zone span {
-  color: var(--muted, #8e95a5);
-}
-.orm-zone strong {
-  font-size: 16px;
 }
 .orm-note {
   margin-top: 12px;
