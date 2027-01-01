@@ -1721,3 +1721,49 @@ html[data-theme="light"] .serve-dot { background: #4d7c0f; }
 @media (max-width: 960px) {
   .shots { grid-template-columns: 1fr; }
 }
+
+/* ---------- Beta ---------- */
+.beta-section {
+  padding-block: clamp(96px, 12vh, 144px);
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+}
+
+.beta-sub {
+  margin: 20px auto 0;
+  max-width: 46ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.beta-steps {
+  margin: 40px auto;
+  padding-left: 24px;
+  max-width: 460px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.beta-steps li {
+  padding-left: 8px;
+}
+
+.beta-steps li + li {
+  margin-top: 14px;
+}
+
+.beta-steps li::marker,
+.beta-steps strong {
+  color: var(--text-pure);
+  font-weight: 600;
+}
+
+.beta-steps a {
+  color: var(--text-pure);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
